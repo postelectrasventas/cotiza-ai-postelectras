@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>COTIZA AI | Postelectras</title>
+
+  <!-- Diseño original del chat de n8n -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+  >
+
+  <style>
+    :root {
+      /* Colores generales de la página */
+      --azul-oscuro: #17365d;
+      --azul: #1f4e78;
+      --azul-claro: #eaf2f8;
+      --naranja: #f28c28;
+      --gris-fondo: #f4f7fb;
+      --gris-texto: #475569;
+      --blanco: #ffffff;
+      --borde: #dbe4ef;
+
+      /* Personalización del chat de n8n */
+      --chat--color-primary: #1f4e78;
+      --chat--color-primary-shade-50: #173f63;
+      --chat--color-primary-shade-100: #102f4a;
+
+      --chat--color-secondary: #f28c28;
+      --chat--color-secondary-shade-50: #d97712;
+
+      --chat--color-white: #ffffff;
+      --chat--color-light: #f4f7fb;
+      --chat--color-light-shade-50: #e7edf5;
+      --chat--color-light-shade-100: #d7e1ed;
+      --chat--color-medium: #9aaabd;
+      --chat--color-dark: #17365d;
+
+      --chat--spacing: 1rem;
+      --chat--border-radius: 14px;
+      --chat--font-family: Arial, Helvetica, sans-serif;
+
+      --chat--header--background: #17365d;
+      --chat--header--color: #ffffff;
+
+      --chat--message--bot--background: #ffffff;
+      --chat--message--bot--color: #1f2937;
+
+      --chat--message--user--background: #1f4e78;
+      --chat--message--user--color: #ffffff;
+
+      --chat--body--background: #f4f7fb;
+      --chat--footer--background: #ffffff;
+      --chat--input--background: #ffffff;
+
+      --chat--input--send--button--background: #f28c28;
+      --chat--input--send--button--color: #ffffff;
+      --chat--input--send--button--background-hover: #d97712;
+      --chat--input--send--button--color-hover: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(31, 78, 120, 0.10),
+          transparent 32rem
+        ),
+        var(--gris-fondo);
+    }
+
+    .barra-superior {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .contenedor {
+      width: min(1180px, calc(100% - 32px));
+      margin: auto;
+      padding: 32px 0 20px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        var(--azul),
+        var(--azul-oscuro)
+      );
+      color: white;
+      font-size: 27px;
+      box-shadow: 0 10px 28px rgba(23, 54, 93, 0.20);
+    }
+
+    .nombre-empresa {
+      margin: 0;
+      color: var(--azul-oscuro);
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .descripcion-empresa {
+      margin: 4px 0 0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .contenido-principal {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(440px, 1.1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .presentacion {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 10px;
+    }
+
+    .etiqueta {
+      width: fit-content;
+      padding: 8px 13px;
+      border-radius: 30px;
+      background: var(--azul-claro);
+      color: var(--azul);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      color: var(--azul-oscuro);
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    .texto-principal {
+      margin: 0;
+      color: var(--gris-texto);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .beneficios {
+      display: grid;
+      gap: 13px;
+      margin: 25px 0;
+    }
+
+    .beneficio {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .icono-check {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e8f5ee;
+      color: #217a4a;
+      font-weight: bold;
+    }
+
+    .advertencia {
+      padding: 16px;
+      border: 1px solid #f6d6af;
+      border-left: 4px solid var(--naranja);
+      border-radius: 12px;
+      background: #fffaf3;
+      color: #6b4a23;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .contenedor-chat {
+      min-height: 680px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      background: var(--blanco);
+      box-shadow: 0 24px 60px rgba(23, 54, 93, 0.15);
+    }
+
+    #n8n-chat {
+      width: 100%;
+      height: 680px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding: 16px 0;
+      border-top: 1px solid var(--borde);
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .contenido-principal {
+        grid-template-columns: 1fr;
+      }
+
+      .presentacion {
+        padding-right: 0;
+      }
+
+      .contenedor-chat,
+      #n8n-chat {
+        min-height: 650px;
+        height: 650px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .contenedor {
+        width: calc(100% - 16px);
+        padding-top: 20px;
+      }
+
+      h1 {
+        font-size: 45px;
+        letter-spacing: -2px;
+      }
+
+      .texto-principal {
+        font-size: 16px;
+      }
+
+      .contenedor-chat,
+      #n8n-chat {
+        min-height: 620px;
+        height: 620px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="barra-superior">
+    Prototipo académico de inteligencia artificial generativa
+  </div>
+
+  <main class="contenedor">
+
+    <header class="marca">
+      <div class="logo">⚡</div>
+
+      <div>
+        <p class="nombre-empresa">
+          <strong>POSTELECTRAS</strong>
+        </p>
+
+        <p class="descripcion-empresa">
+          Soluciones para infraestructura y cerramientos
+        </p>
+      </div>
+    </header>
+
+    <section class="contenido-principal">
+
+      <div class="presentacion">
+
+        <span class="etiqueta">
+          ● Asistente comercial virtual
+        </span>
+
+        <h1>COTIZA AI</h1>
+
+        <p class="texto-principal">
+          Consulta el catálogo de productos y organiza la información
+          necesaria para solicitar una cotización de manera clara,
+          rápida y sencilla.
+        </p>
+
+        <div class="beneficios">
+
+          <div class="beneficio">
+            <span class="icono-check">✓</span>
+
+            <span>
+              Consulta productos, referencias y precios referenciales.
+            </span>
+          </div>
+
+          <div class="beneficio">
+            <span class="icono-check">✓</span>
+
+            <span>
+              Recopila los datos necesarios para la solicitud comercial.
+            </span>
+          </div>
+
+          <div class="beneficio">
+            <span class="icono-check">✓</span>
+
+            <span>
+              Remite las decisiones técnicas y comerciales a un asesor.
+            </span>
+          </div>
+
+        </div>
+
+        <div class="advertencia">
+          Los precios, la disponibilidad, el transporte y las fechas
+          de entrega deben ser confirmados por un asesor comercial
+          de Postelectras.
+        </div>
+
+      </div>
+
+      <div class="contenedor-chat">
+        <div
+          id="n8n-chat"
+          aria-label="Chat de COTIZA AI"
+        ></div>
+      </div>
+
+    </section>
+
+    <footer>
+      <span>
+        © 2026 Postelectras S.A.S. — Prototipo académico.
+      </span>
+
+      <span>
+        No compartas información bancaria ni contraseñas.
+      </span>
+    </footer>
+
+  </main>
+
+  <!-- Conexión con el chat de n8n -->
+  <script type="module">
+
+    import { createChat }
+    from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+    createChat({
+
+      /*
+        Esta es la URL de producción del flujo de n8n.
+        Si creas otro flujo o cambia la URL, solo debes
+        reemplazar este enlace.
+      */
+      webhookUrl:
+        "https://postelectras.app.n8n.cloud/webhook/6f51df8a-bc9f-4bd4-ba84-f5672d6dca9e/chat",
+
+      /*
+        Indica en qué parte de la página se mostrará el chat.
+      */
+      target: "#n8n-chat",
+
+      /*
+        Hace que el chat ocupe completamente el cuadro blanco.
+      */
+      mode: "fullscreen",
+
+      /*
+        Estos nombres deben coincidir con los datos que
+        utiliza el Chat Trigger de n8n.
+      */
+      chatInputKey: "chatInput",
+      chatSessionKey: "sessionId",
+
+      /*
+        Permite conservar la conversación cuando el usuario
+        actualiza la página.
+      */
+      loadPreviousSession: true,
+
+      /*
+        No muestra una pantalla adicional antes de iniciar.
+      */
+      showWelcomeScreen: false,
+
+      /*
+        Se utiliza "en" internamente para poder modificar
+        los textos del componente.
+      */
+      defaultLanguage: "en",
+
+      /*
+        Mensajes que aparecerán al abrir el chatbot.
+      */
+      initialMessages: [
+        "¡Hola! 👋 Soy COTIZA AI, el asistente comercial virtual de Postelectras.",
+        "Cuéntame qué producto o solución estás buscando."
+      ],
+
+      /*
+        Traducción y personalización de los textos visibles.
+      */
+      i18n: {
+        en: {
+          title: "COTIZA AI",
+          subtitle: "Asistente comercial virtual de Postelectras",
+          footer: "La información comercial está sujeta a validación.",
+          getStarted: "Iniciar conversación",
+          inputPlaceholder: "Escribe aquí tu consulta..."
+        }
+      },
+
+      /*
+        Identifica que el mensaje fue enviado desde la página.
+      */
+      metadata: {
+        source: "pagina-web-cotiza-ai"
+      },
+
+      /*
+        Evita funciones adicionales que no necesitamos
+        para el prototipo.
+      */
+      enableStreaming: false,
+      allowFileUploads: false
+
+    });
+
+  </script>
+
+</body>
+</html>
